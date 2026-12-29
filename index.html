@@ -54,7 +54,8 @@ const P=[{n:"Boia infantil de braço para criança praia piscina",p:"R$ 13,99",c
 {n:"Canga de Praia Pareô Feminina Estampada Verão",c:"Praia",b:"",k:"",p:"R$ 38,87",img:"https://down-br.img.susercontent.com/file/br-11134207-820lz-mra4jwbvm29yb9",l:"https://s.shopee.com.br/8poUy4JQSh"}];
 const cats=["Todos",...new Set(P.map(x=>x.c))];
 const chips=document.getElementById('chips'),grid=document.getElementById('grid');
-function render(cat){const lista=P.filter(x=>(cat==="Todos"||x.c===cat)&&termo.split(/\s+/).every(w=>norm(x.n+' '+x.c).includes(w))).map(x=>`
+function casa(t,x){if(!t)return true;const stop=['quero','para','usar','uma','um','que','com','pra'];const ws=t.split(/\s+/).filter(w=>w.length>2&&!stop.includes(w));if(!ws.length)return true;const alvo=norm(x.n+' '+x.c);const acertos=ws.filter(w=>alvo.includes(w)||alvo.includes(w.slice(0,4))).length;return acertos>=Math.ceil(ws.length/2)}
+function render(cat){const lista=P.filter(x=>(cat==="Todos"||x.c===cat)&&casa(termo,x)).map(x=>`
 <a class="card" href="${x.l}" target="_blank" rel="sponsored noopener" onclick="avisa()">
 <img loading="lazy" src="${x.img}" alt="${x.n}">
 <div class="body"><div class="name">${x.n}</div><span class="tag">${x.c}</span>
@@ -77,7 +78,7 @@ function olharEstoque(btn){sessionStorage.setItem('buscandoVitrine',termo);if(!s
 }
 render("Todos");
 const buscando=sessionStorage.getItem('buscandoVitrine');
-if(buscando&&termo===buscando&&!P.some(x=>termo.split(/\s+/).every(w=>norm(x.n+' '+x.c).includes(w)))){grid.innerHTML='<div style="grid-column:1/-1;background:#fff;border-radius:12px;padding:26px 18px;text-align:center"><div class="spin"></div><b class="pisca" id="statusBusca">Procurando no estoque…</b></div>'}
-if(buscando&&P.some(x=>buscando.split(/\s+/).every(w=>norm(x.n+' '+x.c).includes(w))))sessionStorage.removeItem('buscandoVitrine');
-setInterval(()=>{if(termo&&!P.some(x=>termo.split(/\s+/).every(w=>norm(x.n+' '+x.c).includes(w)))){sessionStorage.setItem('buscaVitrine',termo);location.reload()}},30000);
+if(buscando&&termo===buscando&&!P.some(x=>casa(termo,x))){grid.innerHTML='<div style="grid-column:1/-1;background:#fff;border-radius:12px;padding:26px 18px;text-align:center"><div class="spin"></div><b class="pisca" id="statusBusca">Procurando no estoque…</b></div>'}
+if(buscando&&P.some(x=>casa(buscando,x)))sessionStorage.removeItem('buscandoVitrine');
+setInterval(()=>{if(termo&&!P.some(x=>casa(termo,x))){sessionStorage.setItem('buscaVitrine',termo);location.reload()}},30000);
 const frases=["Procurando no estoque…","Item encontrado","Separando o item","Entregando em instantes"];setInterval(()=>{const el=document.getElementById("statusBusca");if(el){const t0=+sessionStorage.getItem("buscaInicio")||Date.now();const fi=Math.min(Math.floor((Date.now()-t0)/20000),frases.length-1);el.textContent=frases[fi]}},1000);</script></body></html>
