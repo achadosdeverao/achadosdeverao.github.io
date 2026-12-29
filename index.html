@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Achados de Verão | Praia, proteção e cabelo pós-sol</title>
+<meta name="description" content="Achados de verão com foto e preço: protetor solar, cabelo pós-sol, chapéu de praia e gloss. Toque e confira a oferta.">
+<link rel="canonical" href="https://clareza-app.github.io/promoferta.github.io/">
+<meta property="og:title" content="Achados de Verão">
+<meta property="og:description" content="Foto, preço e clique direto na oferta.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#f5f5f5;color:#222}
+.top{position:sticky;top:0;z-index:5;background:linear-gradient(90deg,#f53d2d,#ff7337);color:#fff;padding:10px 12px 12px}
+.logo{font-size:21px;font-weight:900;letter-spacing:-.02em}.logo small{font-weight:600;font-size:11px;opacity:.92;display:block;margin-top:1px}
+.search{margin-top:9px;background:#fff;color:#888;border-radius:8px;padding:10px 12px;font-size:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 12px 2px;scrollbar-width:none}
+.chip{border:1px solid #ddd;background:#fff;border-radius:999px;padding:8px 15px;font-weight:700;font-size:14px;white-space:nowrap;cursor:pointer}
+.chip.on{background:#ee4d2d;border-color:#ee4d2d;color:#fff}
+.hero{margin:10px 12px 2px;background:linear-gradient(120deg,#ff8a00,#ee4d2d);color:#fff;border-radius:16px;padding:26px 18px;text-align:center}.hero h1{font-size:26px;margin:0 0 6px}.hero p{margin:0 0 16px;opacity:.95;font-size:14px}.bigsearch{display:flex;background:#fff;border-radius:999px;padding:4px;max-width:560px;margin:auto}.bigsearch input{flex:1;border:0;outline:none;padding:10px 14px;font-size:15px;border-radius:999px;min-width:0}.bigsearch button{background:#ee4d2d;color:#fff;border:0;border-radius:999px;padding:10px 20px;font-weight:800;cursor:pointer}.sugestoes{margin-top:14px;display:flex;gap:7px;flex-wrap:wrap;justify-content:center;align-items:center;font-size:13px}.sugestoes button{background:#ffffff2b;color:#fff;border:1px solid #ffffff66;border-radius:999px;padding:6px 12px;font-weight:700;cursor:pointer}
+.banner b{font-size:19px;display:block}.banner span{font-size:13px;opacity:.95}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 16px;max-width:1100px;margin:auto}
+@media(min-width:760px){.grid{grid-template-columns:repeat(4,1fr);gap:12px}}
+.card{background:#fff;border-radius:10px;overflow:hidden;text-decoration:none;color:#222;box-shadow:0 1px 4px #0001;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#eee}
+.body{padding:8px 9px 10px;display:flex;flex-direction:column;gap:4px;flex:1}
+.name{font-size:13.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:35px}
+.tag{align-self:flex-start;background:#fff0ec;color:#ee4d2d;font-size:10.5px;font-weight:800;border-radius:4px;padding:2px 6px}
+.price{color:#ee4d2d;font-size:19px;font-weight:900;margin-top:auto}
+.btn{background:#ee4d2d;color:#fff;text-align:center;font-weight:800;font-size:13.5px;border-radius:7px;padding:9px 4px}
+footer{padding:16px 14px 30px;color:#888;font-size:12px;text-align:center;line-height:1.6}
+.spin{width:42px;height:42px;margin:0 auto 14px;border:5px solid #ffe0d6;border-top-color:#ee4d2d;border-radius:50%;animation:gira .8s linear infinite}@keyframes gira{to{transform:rotate(360deg)}}#toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,90px);background:#166534;color:#fff;font-weight:800;padding:13px 18px;border-radius:999px;transition:transform .3s;z-index:9;text-align:center;max-width:92vw;box-shadow:0 12px 30px #0005;font-size:14px}
+#toast.show{transform:translate(-50%,0)}
+</style></head><body>
+<div class="top"><div class="logo">Achados de Verão<small>Links de afiliado · comissão sem custo extra para você</small></div>
+<input id="busca" class="search" style="border:0;width:100%;outline:none" placeholder="🔍 Buscar produto: protetor, chapéu, gloss…" oninput="busca(this.value)"></div>
+<div class="chips" id="chips"></div>
+<div class="hero"><h1>O que você procura para o seu verão?</h1><p>Digite o que você quer. A gente acha a oferta para você.</p>
+<div class="bigsearch"><input id="busca2" placeholder="Ex.: protetor solar, chapéu de praia, gloss…" oninput="sincroniza(this.value)"><button onclick="document.getElementById('grid').scrollIntoView({behavior:'smooth'})">Buscar</button></div>
+<div class="sugestoes"><span>Em alta:</span><button onclick="atalho('protetor')">Protetor solar</button><button onclick="atalho('chapéu')">Chapéu de praia</button><button onclick="atalho('elseve')">Cabelo pós-sol</button><button onclick="atalho('gloss')">Gloss</button></div></div>
+<div class="grid" id="grid"></div>
+<footer>Preço, estoque, frete e variações são da loja e podem mudar. Confira no anúncio antes de comprar.<br>Seleção revisada em 29/12/2026 · A compra finaliza na Shopee.</footer>
+<div id="toast">Oferta aberta em outra aba. Volta aqui para seguir escolhendo.</div>
+<script>
+const P=[
+{n:"Kit L'Oréal Solar Expertise FPS 70 + FPS 60",c:"Proteção",b:"Corpo e rosto protegidos num kit só, da loja oficial.",k:"Confira: corporal 200ml + facial antioleosidade 25g.",p:"R$ 80,90",img:"https://mms.img.susercontent.com/br-11134207-820lu-mtfnld1lxu6a12",l:"https://s.shopee.com.br/9ARKWq9jCV"},
+{n:"Protetor Hidrabene FPS 70 toque seco",c:"Proteção",b:"Proteção alta sem deixar o rosto oleoso.",k:"Confira o tamanho e a validade no anúncio.",p:"R$ 29,90",img:"https://mms.img.susercontent.com/br-11134207-820lb-mvp0dwbgkl4we0",l:"https://s.shopee.com.br/1BP2zXkOn8"},
+{n:"Óleo Extraordinário Elseve 100ml",c:"Cabelo pós-sol",b:"O queridinho para salvar o cabelo depois do sol e do mar.",k:"Confira se é o de 100ml da loja oficial.",p:"R$ 36,90",img:"https://mms.img.susercontent.com/br-11134207-820m1-mvnjz2y8ei9s55",l:"https://s.shopee.com.br/3g6OMmVD78"},
+{n:"Leave-in Elseve Injeção de Massa 100ml",c:"Cabelo pós-sol",b:"Finaliza sem pesar e ajuda a encorpar os fios.",k:"Confira a linha e o tamanho na variação.",p:"R$ 37,90",img:"https://mms.img.susercontent.com/br-11134207-820ly-mpmhu2skuq6905",l:"https://s.shopee.com.br/5frSkYCNE0"},
+{n:"Máscara Ouro Marroquino 500g",c:"Cabelo pós-sol",b:"Pote grande de hidratação para o verão inteiro.",k:"Confira peso e composição do kit.",p:"R$ 32,90",img:"https://mms.img.susercontent.com/sg-11134201-8259q-mvqji73b7doj37",l:"https://s.shopee.com.br/9fNbW1l2uw"},
+{n:"Escova desembaraçante marrom",c:"Cabelo pós-sol",b:"Desembaraça sem quebrar, por preço de troco.",k:"Escolha a cor marrom na variação.",p:"R$ 12,00",img:"https://mms.img.susercontent.com/br-11134207-820lc-mvls8q0ynw1uab",l:"https://s.shopee.com.br/5frSkm6ElE"},
+{n:"Chapéu Virginia palha caramelo",c:"Praia",b:"O chapéu que todo mundo procura para a praia.",k:"Confira a cor caramelo e o tamanho.",p:"R$ 58,90",img:"https://mms.img.susercontent.com/br-11134207-820l6-mriu1i2hklqf1b",l:"https://s.shopee.com.br/AKdHuEX0GN"},
+{n:"Kit Gloss Franciny Ehlke",c:"Praia",b:"Brilho de verão para fechar o look.",k:"Confira quantos gloss vêm no kit.",p:"R$ 39,99",img:"https://mms.img.susercontent.com/sg-11134201-7rdx9-m1hdyejmzzw614",l:"https://s.shopee.com.br/40jEN4rrZa"},
+{n:"Óculos oval tartaruga",c:"Praia",b:"O retrô que combina com qualquer look de verão.",k:"Confira cor e medidas no anúncio.",p:"R$ 15,99",img:"https://mms.img.susercontent.com/sg-11134201-825b4-mum7bzxmbcw212",l:"https://s.shopee.com.br/1gLJatKJxo"},
+{n:"Canga de Praia Estampada Lenço Saída de Praia",c:"Praia",b:"",k:"",p:"R$ 34,99",img:"https://down-br.img.susercontent.com/file/br-11134207-7r98o-m4l2xrj583sl3b",l:"https://s.shopee.com.br/60UJapr1EU"},
+{n:"Canga Praia Feminina Grande Pareô Multiformas",c:"Praia",b:"",k:"",p:"R$ 32,20",img:"https://down-br.img.susercontent.com/file/br-11134207-820lc-mt2o1zcs7f2dd9",l:"https://s.shopee.com.br/AUwix7Ls7E"},
+{n:"Canga de Praia Pareô Feminina Estampada Verão",c:"Praia",b:"",k:"",p:"R$ 38,87",img:"https://down-br.img.susercontent.com/file/br-11134207-820lz-mra4jwbvm29yb9",l:"https://s.shopee.com.br/8poUy4JQSh"}];
+const cats=["Todos",...new Set(P.map(x=>x.c))];
+const chips=document.getElementById('chips'),grid=document.getElementById('grid');
+function render(cat){const lista=P.filter(x=>(cat==="Todos"||x.c===cat)&&termo.split(/\s+/).every(w=>norm(x.n+' '+x.c).includes(w))).map(x=>`
+<a class="card" href="${x.l}" target="_blank" rel="sponsored noopener" onclick="avisa()">
+<img loading="lazy" src="${x.img}" alt="${x.n}">
+<div class="body"><div class="name">${x.n}</div><span class="tag">${x.c}</span>
+<div class="price">${x.p}</div><span class="btn">Comprar agora</span></div></a>`).join('');if(!lista&&termo)pedeProduto(termo);grid.innerHTML=lista||`<div style="grid-column:1/-1;background:#fff;border-radius:12px;padding:26px 18px;text-align:center"><b style="font-size:18px">Ainda não temos “${termo}” aqui</b><p style="color:#666">Quer que a gente procure para você?</p><a href="mailto:achadosdeverao@muse.ai?subject=Pedido%20da%20vitrine:%20${encodeURIComponent(termo)}&body=Procuro:%20${encodeURIComponent(termo)}" style="display:inline-block;background:#ee4d2d;color:#fff;font-weight:800;text-decoration:none;border-radius:999px;padding:11px 22px;margin-top:6px"onclick="this.outerHTML='<div class=spin></div><b>Buscando no estoque…</b>'">Dar uma olhada no estoque</a></div>`}
+chips.innerHTML=cats.map((c,i)=>`<button class="chip${i?'':' on'}" onclick="filtra(this,'${c}')">${c}</button>`).join('');
+function filtra(el,c){document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));el.classList.add('on');catAtual=c;render(c)}
+function avisa(){const t=document.getElementById('toast');t.classList.add('show');setTimeout(()=>t.classList.remove('show'),6000)}
+let catAtual="Todos",termo="";
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function busca(v){termo=norm(v.trim());render(catAtual)}
+function sincroniza(v){document.getElementById('busca').value=v;busca(v)}
+function atalho(v){sincroniza(v);document.getElementById('grid').scrollIntoView({behavior:'smooth'})}
+const pedidos=new Set();
+function pedeProduto(t){if(!t||t.length<3||pedidos.has(t))return;pedidos.add(t);
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({access_key:'438e9a42-d1b3-4f33-9d5f-43c7451a6163',subject:'Pedido da vitrine: '+t,produto:t})}).catch(()=>{})
+const salvo=sessionStorage.getItem('buscaVitrine');
+if(salvo){document.getElementById('busca').value=salvo;document.getElementById('busca2').value=salvo;termo=norm(salvo)}
+function olharEstoque(btn){btn.outerHTML='<div class="spin"></div><b>Buscando no estoque…</b>';pedeProduto(termo);
+}
+render("Todos");
+setInterval(()=>{if(termo&&!P.some(x=>termo.split(/\s+/).every(w=>norm(x.n+' '+x.c).includes(w)))){sessionStorage.setItem('buscaVitrine',termo);location.reload()}},15000);
+</script></body></html>
