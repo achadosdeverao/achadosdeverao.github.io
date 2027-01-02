@@ -84,5 +84,5 @@ render("Todos");
 const buscando=sessionStorage.getItem('buscandoVitrine');
 if(buscando&&termo===buscando&&!P.some(x=>casa(termo,x))){grid.innerHTML='<div style="grid-column:1/-1;background:#fff;border-radius:12px;padding:26px 18px;text-align:center"><div class="spin"></div><b class="pisca" id="statusBusca">Procurando no estoque…</b></div>'}
 if(buscando&&P.some(x=>casa(buscando,x)))sessionStorage.removeItem('buscandoVitrine');
-setInterval(()=>{if(termo&&!P.some(x=>casa(termo,x))){sessionStorage.setItem('buscaVitrine',termo);location.reload()}},30000);
+setInterval(async()=>{if(termo&&!P.some(x=>casa(termo,x))){try{const r=await fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'});const txt=await r.text();const chave=termo.toLowerCase().split(' ').filter(w=>w.length>3)[0];if(chave&&txt.toLowerCase().includes(chave)&&(txt.match(/"n":/g)||[]).length>P.length){sessionStorage.setItem('buscaVitrine',termo);location.reload()}}catch(e){}}},10000);
 const frases=["Procurando no estoque…","Item encontrado","Separando o item","Entregando em instantes"];setInterval(()=>{const el=document.getElementById("statusBusca");if(el){const t0=+sessionStorage.getItem("buscaInicio")||Date.now();const fi=Math.min(Math.floor((Date.now()-t0)/20000),frases.length-1);el.textContent=frases[fi]}},1000);</script></body></html>
